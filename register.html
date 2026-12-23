@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account | NEXUS</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 30%, rgba(139, 75, 255, .16), transparent 40%),
+        #08070e;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.logo span {
+    color: #a56cff;
+}
+
+.card {
+    background: rgba(24, 19, 38, .85);
+    border: 1px solid rgba(164, 104, 255, .25);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: 0 0 60px rgba(126, 67, 255, .10);
+}
+
+h1 {
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #aaa4b9;
+    font-size: 14px;
+    margin-bottom: 27px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 17px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    color: #d7d0e5;
+    margin-bottom: 9px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #373044;
+    background: #100d18;
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #a56cff;
+    box-shadow: 0 0 12px rgba(165, 108, 255, .15);
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #8646ed, #b27aff);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.12);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #777084;
+    font-size: 12px;
+    margin: 23px 0;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #373044;
+}
+
+.google {
+    background: transparent;
+    border: 1px solid #423650;
+    color: white;
+}
+
+.bottom {
+    color: #aaa4b9;
+    font-size: 13px;
+    margin-top: 24px;
+}
+
+.bottom a {
+    color: #b68cff;
+    text-decoration: none;
+}
+
+.back {
+    display: inline-block;
+    color: #aaa4b9;
+    text-decoration: none;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+.back:hover,
+.bottom a:hover {
+    color: white;
+}
+
+@media(max-width: 480px) {
+    .card {
+        padding: 27px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">NEXUS<span>.</span></div>
+
+    <div class="card">
+
+        <h1>Create your account.</h1>
+        <p class="subtitle">Join NEXUS and manage your projects.</p>
+
+        <form id="registerForm">
+
+            <div class="input-group">
+                <label for="fullname">Full name</label>
+                <input type="text" id="fullname" placeholder="Your name" required>
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email address</label>
+                <input type="email" id="email" placeholder="name@example.com" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="At least 8 characters" minlength="8" required>
+            </div>
+
+            <div class="input-group">
+                <label for="confirmPassword">Confirm password</label>
+                <input type="password" id="confirmPassword" placeholder="Repeat your password" required>
+            </div>
+
+            <button type="submit">Create Account →</button>
+
+        </form>
+
+        <div class="divider">OR</div>
+
+        <button class="google" type="button" id="googleButton">
+            Continue with Google
+        </button>
+
+        <p class="bottom">
+            Already have an account?
+            <a href="login.html">Sign in</a>
+        </p>
+
+    </div>
+
+    <a href="index.html" class="back">← Back to homepage</a>
+
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+        alert("Your passwords do not match!");
+        return;
+    }
+
+    alert("Registration is not connected yet. We will activate it when the authentication system is ready!");
+});
+
+document.getElementById("googleButton").addEventListener("click", function() {
+    alert("Google registration will be activated when authentication is connected!");
+});
+</script>
+
+</body>
+</html>
