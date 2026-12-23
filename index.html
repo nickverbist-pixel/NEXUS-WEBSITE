@@ -3,273 +3,802 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXUS | Discord Bot Development</title>
-    <meta name="description" content="NEXUS creates professional and affordable custom Discord bots for your community.">
-    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#090711">
+    <title>NEXUS — Build Better Communities</title>
+    <meta name="description" content="NEXUS creates powerful, custom Discord bots and automation systems for modern communities.">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bg: #090711;
+            --surface: #100d1c;
+            --surface2: #171126;
+            --purple: #965cff;
+            --light-purple: #bd91ff;
+            --text: #f7f3ff;
+            --muted: #aaa1ba;
+            --border: rgba(180, 130, 255, .16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .background-glow {
+            position: fixed;
+            width: 650px;
+            height: 650px;
+            background: rgba(126, 67, 255, .12);
+            filter: blur(130px);
+            border-radius: 50%;
+            top: -300px;
+            left: 30%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .navbar {
+            height: 82px;
+            padding: 0 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            background: rgba(9, 7, 17, .8);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--purple);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .nav-button, .primary-button {
+            background: linear-gradient(110deg, #8650ed, #b27aff);
+            color: white;
+            border-radius: 10px;
+            padding: 12px 21px;
+            font-weight: 700;
+            border: none;
+            transition: .25s;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .nav-button:hover, .primary-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(150, 92, 255, .4);
+        }
+
+        .secondary-button {
+            border: 1px solid var(--border);
+            padding: 12px 21px;
+            border-radius: 10px;
+            color: white;
+            display: inline-block;
+            transition: .25s;
+        }
+
+        .secondary-button:hover {
+            background: var(--surface2);
+            border-color: var(--purple);
+        }
+
+        .hero {
+            min-height: 690px;
+            padding: 125px 8% 100px;
+            text-align: center;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            color: var(--light-purple);
+            border: 1px solid var(--border);
+            background: rgba(150, 92, 255, .09);
+            padding: 9px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(48px, 7vw, 88px);
+            line-height: 1.05;
+            letter-spacing: -4px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg, #a46cff, #e0c4ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 650px;
+            margin: 25px auto 34px;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-preview {
+            max-width: 850px;
+            margin: 85px auto 0;
+            background: linear-gradient(135deg, #211735, #100d1c);
+            border: 1px solid rgba(180, 130, 255, .3);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: left;
+            box-shadow: 0 25px 100px rgba(120, 55, 255, .15);
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .preview-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 17px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .online {
+            color: #80e9b0;
+        }
+
+        .preview-content {
+            padding: 35px 10px;
+        }
+
+        .preview-content h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .preview-content p {
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .preview-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .preview-tags span {
+            background: rgba(150, 92, 255, .14);
+            border: 1px solid var(--border);
+            color: var(--light-purple);
+            border-radius: 7px;
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        section {
+            padding: 105px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 55px;
+        }
+
+        .eyebrow {
+            color: var(--light-purple);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(32px, 4vw, 49px);
+            letter-spacing: -1.5px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, var(--surface2), var(--surface));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(175, 120, 255, .55);
+            box-shadow: 0 15px 40px rgba(100, 50, 180, .1);
+        }
+
+        .icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            background: rgba(150, 92, 255, .16);
+            border-radius: 12px;
+            font-size: 23px;
+            margin-bottom: 23px;
+        }
+
+        .card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .packages {
+            background: rgba(18, 13, 30, .65);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .package {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 25px 19px;
+            transition: .3s;
+        }
+
+        .package:hover {
+            transform: translateY(-6px);
+            border-color: var(--purple);
+        }
+
+        .package.featured {
+            border-color: var(--purple);
+            background: linear-gradient(160deg, #211435, #100d1c);
+            box-shadow: 0 0 35px rgba(150, 92, 255, .12);
+        }
+
+        .package h3 {
+            font-size: 18px;
+            margin-bottom: 17px;
+        }
+
+        .price {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .package small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .package ul {
+            list-style: none;
+            margin: 25px 0;
+        }
+
+        .package li {
+            color: var(--muted);
+            font-size: 12px;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(255,255,255,.05);
+        }
+
+        .package a {
+            display: block;
+            text-align: center;
+            padding: 11px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .featured a {
+            background: var(--purple);
+            border-color: var(--purple);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step-number {
+            color: var(--light-purple);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .about-box {
+            max-width: 900px;
+            margin: auto;
+            padding: 55px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: radial-gradient(circle at top, #24183a, #100d1c 70%);
+        }
+
+        .about-box h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .about-box p {
+            color: var(--muted);
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        details {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 12px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        details p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .final-cta {
+            text-align: center;
+            padding: 100px 20px;
+            background: radial-gradient(ellipse at center, rgba(125, 65, 220, .2), transparent 70%);
+        }
+
+        .final-cta h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(35px, 5vw, 55px);
+            margin-bottom: 18px;
+        }
+
+        .final-cta p {
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+
+        footer {
+            padding: 35px 8%;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @media (max-width: 1050px) {
+            .package-grid { grid-template-columns: repeat(3, 1fr); }
+            .features { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 750px) {
+            .navbar { padding: 0 5%; }
+            .nav-links { gap: 12px; font-size: 12px; }
+            .nav-links a:not(.nav-button) { display: none; }
+            .hero { padding: 90px 6% 60px; }
+            .hero h1 { letter-spacing: -2px; }
+            section { padding: 75px 6%; }
+            .features, .package-grid, .process-grid { grid-template-columns: 1fr; }
+            .about-box { padding: 35px 22px; }
+            footer { padding: 30px 6%; }
+        }
+    </style>
 </head>
 
 <body>
+<div class="background-glow"></div>
 
-    <header class="navbar">
-        <a href="#" class="logo">NEXUS<span>.</span></a>
+<header class="navbar">
+    <a href="#" class="logo">NEXUS<span>.</span></a>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#features">Features</a>
-            <a href="#packages">Packages</a>
-            <a href="#about">About</a>
-        </nav>
+    <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a href="login.html" class="nav-button">Sign in ↗</a>
+    </nav>
+</header>
 
-        <a href="#packages" class="nav-button">Get Started →</a>
-    </header>
+<main>
+    <section class="hero">
+        <div class="badge">✦ DISCORD DEVELOPMENT & AUTOMATION</div>
 
-    <main>
+        <h1>
+            Build better<br>
+            <span class="gradient-text">communities.</span>
+        </h1>
 
-        <section class="hero" id="home">
+        <p>
+            Powerful Discord bots. Smart automation. Custom solutions.
+            NEXUS helps communities become more organized, secure and professional.
+        </p>
 
-            <div class="hero-content">
-                <div class="badge">
-                    <span class="status-dot"></span>
-                    DISCORD BOT DEVELOPMENT
-                </div>
+        <div class="hero-actions">
+            <a href="register.html" class="primary-button">Get started ↗</a>
+            <a href="#services" class="secondary-button">Explore our services</a>
+        </div>
 
-                <h1>
-                    Power your server.<br>
-                    <span>Upgrade your community.</span>
-                </h1>
+        <div class="hero-preview">
+            <div class="preview-top">
+                <strong>NEXUS SYSTEM OVERVIEW</strong>
+                <span class="online">● SYSTEM ONLINE</span>
+            </div>
 
+            <div class="preview-content">
+                <h3>One platform. Endless possibilities.</h3>
                 <p>
-                    Professional Discord bots designed to make your
-                    server smarter, safer and easier to manage.
+                    From automated moderation to custom community systems,
+                    everything is designed to work together.
                 </p>
 
-                <div class="hero-buttons">
-                    <a href="#packages" class="primary-button">
-                        Explore Packages →
-                    </a>
-
-                    <a href="#features" class="secondary-button">
-                        Discover Features
-                    </a>
-                </div>
-
-                <div class="hero-info">
-                    <div>
-                        <strong>100%</strong>
-                        <span>Customizable</span>
-                    </div>
-
-                    <div>
-                        <strong>14 Days</strong>
-                        <span>Warranty</span>
-                    </div>
-
-                    <div>
-                        <strong>3–7 Days</strong>
-                        <span>Estimated Delivery</span>
-                    </div>
+                <div class="preview-tags">
+                    <span>Moderation</span>
+                    <span>Security</span>
+                    <span>Automation</span>
+                    <span>Custom systems</span>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div class="hero-visual">
-                <div class="glow"></div>
+    <section id="services">
+        <div class="section-heading reveal">
+            <div class="eyebrow">WHAT WE DO</div>
+            <h2>Everything your server needs.</h2>
+            <p>
+                We build Discord solutions that save time, improve organization
+                and make managing a community easier.
+            </p>
+        </div>
 
-                <div class="bot-card">
-                    <div class="bot-card-top">
-                        <div class="bot-icon">N</div>
+        <div class="features">
+            <article class="card reveal">
+                <div class="icon">🛡️</div>
+                <h3>Advanced moderation</h3>
+                <p>Keep your community organized with moderation tools, warnings and automated actions.</p>
+            </article>
 
-                        <div>
-                            <h3>NEXUS</h3>
-                            <span>Official Bot System</span>
-                        </div>
+            <article class="card reveal">
+                <div class="icon">⚙️</div>
+                <h3>Smart automation</h3>
+                <p>Automate repetitive tasks and create systems that work around the clock.</p>
+            </article>
 
-                        <div class="online-dot"></div>
-                    </div>
+            <article class="card reveal">
+                <div class="icon">🎫</div>
+                <h3>Ticket systems</h3>
+                <p>Make support easier with organized tickets and clear communication.</p>
+            </article>
 
-                    <div class="bot-divider"></div>
+            <article class="card reveal">
+                <div class="icon">🔐</div>
+                <h3>Server security</h3>
+                <p>Add verification and useful security features to help protect your server.</p>
+            </article>
 
-                    <div class="bot-status">
-                        <span>System Status</span>
-                        <strong>● Operational</strong>
-                    </div>
+            <article class="card reveal">
+                <div class="icon">📊</div>
+                <h3>Server statistics</h3>
+                <p>Get a clearer overview of your community and its activity.</p>
+            </article>
 
-                    <div class="bot-feature">
-                        <span>🛡️</span>
-                        <div>
-                            <strong>Advanced Protection</strong>
-                            <small>Keep your community secure</small>
-                        </div>
-                    </div>
+            <article class="card reveal">
+                <div class="icon">💜</div>
+                <h3>Custom development</h3>
+                <p>Have a unique idea? We can discuss a custom solution built around your needs.</p>
+            </article>
+        </div>
+    </section>
 
-                    <div class="bot-feature">
-                        <span>🎫</span>
-                        <div>
-                            <strong>Smart Ticket System</strong>
-                            <small>Organize your support</small>
-                        </div>
-                    </div>
+    <section class="packages" id="packages">
+        <div class="section-heading reveal">
+            <div class="eyebrow">OUR PACKAGES</div>
+            <h2>Find your perfect setup.</h2>
+            <p>Choose a package that matches your community. Custom projects can be discussed separately.</p>
+        </div>
 
-                    <div class="bot-feature">
-                        <span>⚙️</span>
-                        <div>
-                            <strong>Custom Automation</strong>
-                            <small>Make server management easier</small>
-                        </div>
-                    </div>
+        <div class="package-grid">
+            <article class="package reveal">
+                <h3>Starter</h3>
+                <div class="price">€6</div>
+                <small>For smaller communities</small>
+                <ul>
+                    <li>Basic bot setup</li>
+                    <li>Essential commands</li>
+                    <li>Basic moderation</li>
+                    <li>Support</li>
+                </ul>
+                <a href="register.html">Get started</a>
+            </article>
 
-                    <div class="bot-footer">
-                        POWERED BY NEXUS
-                    </div>
-                </div>
-            </div>
+            <article class="package reveal">
+                <h3>Basic</h3>
+                <div class="price">€10</div>
+                <small>For growing servers</small>
+                <ul>
+                    <li>More bot features</li>
+                    <li>Verification system</li>
+                    <li>Moderation tools</li>
+                    <li>Support</li>
+                </ul>
+                <a href="register.html">Get started</a>
+            </article>
 
-        </section>
+            <article class="package featured reveal">
+                <h3>Advanced</h3>
+                <div class="price">€18</div>
+                <small>For active communities</small>
+                <ul>
+                    <li>Advanced features</li>
+                    <li>Automation systems</li>
+                    <li>Custom configuration</li>
+                    <li>Priority support</li>
+                </ul>
+                <a href="register.html">Get started</a>
+            </article>
 
-        <section class="features section" id="features">
+            <article class="package reveal">
+                <h3>Premium</h3>
+                <div class="price">€25</div>
+                <small>For larger communities</small>
+                <ul>
+                    <li>Premium feature set</li>
+                    <li>Advanced configuration</li>
+                    <li>More customization</li>
+                    <li>Priority support</li>
+                </ul>
+                <a href="register.html">Get started</a>
+            </article>
 
-            <div class="section-heading">
-                <span>WHAT WE OFFER</span>
-                <h2>Everything your server needs.</h2>
-                <p>Powerful tools. Simple management. Better communities.</p>
-            </div>
+            <article class="package reveal">
+                <h3>Custom</h3>
+                <div class="price">Let's talk</div>
+                <small>Built around your idea</small>
+                <ul>
+                    <li>Custom requirements</li>
+                    <li>Individual planning</li>
+                    <li>Feature discussion</li>
+                    <li>Custom quotation</li>
+                </ul>
+                <a href="register.html">Contact us</a>
+            </article>
+        </div>
+    </section>
 
-            <div class="feature-grid">
+    <section>
+        <div class="section-heading reveal">
+            <div class="eyebrow">HOW IT WORKS</div>
+            <h2>From idea to delivery.</h2>
+            <p>A clear process keeps your project organized from the first step to the final delivery.</p>
+        </div>
 
-                <article class="feature-card">
-                    <div class="feature-icon">🛡️</div>
-                    <h3>Moderation & Security</h3>
-                    <p>Protect your server with moderation tools and security features.</p>
-                </article>
+        <div class="process-grid">
+            <article class="card reveal">
+                <div class="step-number">01</div>
+                <h3>Create an account</h3>
+                <p>Register and connect your Discord account.</p>
+            </article>
 
-                <article class="feature-card">
-                    <div class="feature-icon">🎫</div>
-                    <h3>Ticket Systems</h3>
-                    <p>Manage customer support and applications with organized tickets.</p>
-                </article>
+            <article class="card reveal">
+                <div class="step-number">02</div>
+                <h3>Choose a package</h3>
+                <p>Select the package that fits your needs.</p>
+            </article>
 
-                <article class="feature-card">
-                    <div class="feature-icon">🔑</div>
-                    <h3>Verification</h3>
-                    <p>Create a smoother and more controlled member experience.</p>
-                </article>
+            <article class="card reveal">
+                <div class="step-number">03</div>
+                <h3>Build & test</h3>
+                <p>We work on your requested features and test the result.</p>
+            </article>
 
-                <article class="feature-card">
-                    <div class="feature-icon">⚙️</div>
-                    <h3>Automation</h3>
-                    <p>Automate repetitive tasks and save time managing your server.</p>
-                </article>
+            <article class="card reveal">
+                <div class="step-number">04</div>
+                <h3>Receive your bot</h3>
+                <p>Get your completed project and delivery information.</p>
+            </article>
+        </div>
+    </section>
 
-                <article class="feature-card">
-                    <div class="feature-icon">📊</div>
-                    <h3>Server Statistics</h3>
-                    <p>Keep track of important server information and activity.</p>
-                </article>
+    <section id="about">
+        <div class="about-box reveal">
+            <div class="eyebrow">ABOUT NEXUS</div>
+            <h2>Technology that works for you.</h2>
+            <p>
+                NEXUS focuses on practical Discord development.
+                Our goal is to create useful, reliable and well-organized
+                solutions that help communities spend less time managing
+                repetitive tasks and more time building something great.
+            </p>
+            <a href="register.html" class="primary-button">Explore NEXUS ↗</a>
+        </div>
+    </section>
 
-                <article class="feature-card">
-                    <div class="feature-icon">💡</div>
-                    <h3>Custom Features</h3>
-                    <p>Get features designed around your server's specific needs.</p>
-                </article>
+    <section id="faq">
+        <div class="section-heading reveal">
+            <div class="eyebrow">NEED TO KNOW?</div>
+            <h2>Frequently asked questions.</h2>
+        </div>
 
-            </div>
-        </section>
+        <div class="faq-list">
+            <details>
+                <summary>How do I place an order?</summary>
+                <p>Create an account, connect your Discord account and choose a package. The ordering system will guide you through the next steps once it is available.</p>
+            </details>
 
-        <section class="packages section" id="packages">
+            <details>
+                <summary>How long does development take?</summary>
+                <p>Our current estimated delivery time is 3–7 days, depending on the complexity of the project and our workload.</p>
+            </details>
 
-            <div class="section-heading">
-                <span>OUR PACKAGES</span>
-                <h2>Find the right solution.</h2>
-                <p>Affordable packages for communities of every size.</p>
-            </div>
+            <details>
+                <summary>Can I request custom features?</summary>
+                <p>Yes. Custom projects and additional features can be discussed with our team before an order is confirmed.</p>
+            </details>
 
-            <div class="package-grid">
+            <details>
+                <summary>Is support included?</summary>
+                <p>Yes. Support is included with our packages. Delivered bots also come with a 14-day warranty for faults in the delivered features.</p>
+            </details>
 
-                <article class="package-card">
-                    <h3>Starter</h3>
-                    <p>For smaller communities.</p>
-                    <div class="price">€6</div>
-                    <a href="#order" class="package-button">Choose Starter →</a>
-                </article>
+            <details>
+                <summary>How will I receive my bot?</summary>
+                <p>After testing and completion, you will receive delivery information through your customer dashboard and, where possible, through Discord.</p>
+            </details>
+        </div>
+    </section>
 
-                <article class="package-card">
-                    <h3>Basic</h3>
-                    <p>Essential server management.</p>
-                    <div class="price">€10</div>
-                    <a href="#order" class="package-button">Choose Basic →</a>
-                </article>
+    <section class="final-cta">
+        <div class="eyebrow">READY TO START?</div>
+        <h2>Your community deserves <span class="gradient-text">better.</span></h2>
+        <p>Let's build something useful together.</p>
+        <a href="register.html" class="primary-button">Create your account ↗</a>
+    </section>
+</main>
 
-                <article class="package-card popular">
-                    <div class="popular-label">POPULAR</div>
-                    <h3>Advanced</h3>
-                    <p>More tools and automation.</p>
-                    <div class="price">€18</div>
-                    <a href="#order" class="package-button">Choose Advanced →</a>
-                </article>
+<footer>
+    <div><strong>NEXUS.</strong> — Built for better communities.</div>
+    <div>© 2026 NEXUS. All rights reserved.</div>
+</footer>
 
-                <article class="package-card">
-                    <h3>Premium</h3>
-                    <p>More personalization and features.</p>
-                    <div class="price">€25</div>
-                    <a href="#order" class="package-button">Choose Premium →</a>
-                </article>
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
 
-            </div>
-
-            <div class="custom-package">
-                <div>
-                    <h3>Need something different?</h3>
-                    <p>Request a fully customized Discord bot.</p>
-                </div>
-
-                <a href="#order" class="secondary-button">Custom Order →</a>
-            </div>
-
-        </section>
-
-        <section class="about section" id="about">
-
-            <div class="section-heading">
-                <span>WHY NEXUS?</span>
-                <h2>Built around your community.</h2>
-                <p>
-                    We create affordable Discord bots with a focus on
-                    quality, reliability and customization.
-                </p>
-            </div>
-
-            <div class="about-grid">
-                <div>✓ Real-player testing</div>
-                <div>✓ 14-day warranty</div>
-                <div>✓ Support after delivery</div>
-                <div>✓ Customizable solutions</div>
-            </div>
-
-        </section>
-
-        <section class="order section" id="order">
-            <div class="order-box">
-                <span>READY TO GET STARTED?</span>
-                <h2>Let's build something great.</h2>
-                <p>
-                    Tell us what your server needs and we'll help
-                    you find the right solution.
-                </p>
-
-                <a href="#" class="primary-button" id="discord-link">
-                    Order Through Discord →
-                </a>
-            </div>
-        </section>
-
-    </main>
-
-    <footer>
-        <a href="#" class="logo">NEXUS<span>.</span></a>
-        <p>© 2026 NEXUS. All rights reserved.</p>
-        <span>Built for better communities.</span>
-    </footer>
-
-    <script src="script.js"></script>
-
+    document.querySelectorAll(".reveal").forEach(element => {
+        observer.observe(element);
+    });
+</script>
 </body>
 </html>
