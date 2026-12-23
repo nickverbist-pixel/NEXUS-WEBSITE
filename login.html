@@ -1,1 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In | NEXUS</title>
 
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 30%, rgba(139, 75, 255, .16), transparent 40%),
+        #08070e;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+.logo span {
+    color: #a56cff;
+}
+
+.card {
+    background: rgba(24, 19, 38, .85);
+    border: 1px solid rgba(164, 104, 255, .25);
+    border-radius: 22px;
+    padding: 38px;
+    box-shadow: 0 0 60px rgba(126, 67, 255, .10);
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #aaa4b9;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    color: #d7d0e5;
+    margin-bottom: 9px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #373044;
+    background: #100d18;
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #a56cff;
+    box-shadow: 0 0 12px rgba(165, 108, 255, .15);
+}
+
+.forgot {
+    display: block;
+    text-align: right;
+    color: #b68cff;
+    font-size: 12px;
+    text-decoration: none;
+    margin-top: -7px;
+    margin-bottom: 22px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #8646ed, #b27aff);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.12);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #777084;
+    font-size: 12px;
+    margin: 25px 0;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #373044;
+}
+
+.google {
+    background: transparent;
+    border: 1px solid #423650;
+    color: white;
+}
+
+.bottom {
+    color: #aaa4b9;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+.bottom a {
+    color: #b68cff;
+    text-decoration: none;
+}
+
+.back {
+    display: inline-block;
+    color: #aaa4b9;
+    text-decoration: none;
+    margin-top: 28px;
+    font-size: 13px;
+}
+
+.back:hover,
+.bottom a:hover {
+    color: white;
+}
+
+@media(max-width: 480px) {
+    .card {
+        padding: 27px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">NEXUS<span>.</span></div>
+
+    <div class="card">
+
+        <h1>Welcome back.</h1>
+        <p class="subtitle">Sign in to continue to your NEXUS account.</p>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+                <label for="email">Email address</label>
+                <input type="email" id="email" placeholder="name@example.com" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+            </div>
+
+            <a href="#" class="forgot">Forgot password?</a>
+
+            <button type="submit">Sign In →</button>
+
+        </form>
+
+        <div class="divider">OR</div>
+
+        <button class="google" type="button">
+            Continue with Google
+        </button>
+
+        <p class="bottom">
+            Don't have an account?
+            <a href="register.html">Create account</a>
+        </p>
+
+    </div>
+
+    <a href="index.html" class="back">← Back to homepage</a>
+
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    alert("Login system is not connected yet. Please wait for the next update!");
+});
+</script>
+
+</body>
+</html>
